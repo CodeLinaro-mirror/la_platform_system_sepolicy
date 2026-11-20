@@ -16,6 +16,10 @@ allow prefetch prefetch_metadata_file:file create_file_perms;
 get_prop(prefetch, prefetch_boot_prop);
 set_prop(prefetch, prefetch_service_prop);
 
+# Allow recording and replaying vendor graphics library pages.
+allow prefetch vendor_file:dir r_dir_perms;
+allow prefetch same_process_hal_file:file { getattr open read };
+
 # Disallow other domains controlling prefetch service.
 neverallow {
   domain
